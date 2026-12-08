@@ -1,4 +1,5 @@
 import { memo } from 'react';
+import { sportLabelKey } from '../types';
 import type { Activity, SportFilter } from '../types';
 import { useLocale } from '../hooks/useLocale';
 import {
@@ -231,8 +232,10 @@ export const ProfileCard = memo(function ProfileCard({
               ? '🏃 '
               : latest.type === 'Ride'
                 ? '🚴 '
-                : '📌 '}
-            {latest.name || latest.type}
+                : latest.type === 'Hike'
+                  ? '🥾 '
+                  : '📌 '}
+            {latest.name || t(sportLabelKey(latest.type))}
             <span className="font-normal text-[var(--color-muted)]">
               {' '}
               · {formatDistance(latest.distance)} km ·{' '}

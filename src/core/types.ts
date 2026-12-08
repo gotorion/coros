@@ -18,6 +18,22 @@ export interface Activity {
 
 export type SportFilter = 'all' | 'Run' | 'Ride' | 'Hike' | 'Walk';
 
+// i18n key per sport, used when an activity has no name of its own
+const SPORT_LABEL_KEYS: Record<string, string> = {
+  Run: 'run',
+  Ride: 'ride',
+  Hike: 'hike',
+  Walk: 'walk',
+  Training: 'training',
+  Workout: 'workout',
+  WeightTraining: 'weightTraining',
+};
+
+/** Translation key for a sport type, for name fallbacks and labels. */
+export function sportLabelKey(type: string | null | undefined): string {
+  return SPORT_LABEL_KEYS[type ?? ''] ?? 'run';
+}
+
 /** Heatmap/stat display buckets; anything else collapses to Training. */
 export type DisplaySport = 'Run' | 'Ride' | 'Hike' | 'Training';
 
