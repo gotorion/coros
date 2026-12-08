@@ -263,8 +263,16 @@ export function TracksPage({
 
   const allSportTabs: { label: string; value: SportType; color: string }[] = [
     { label: locale === 'zh' ? '跑步' : 'Run', value: 'Run', color: '#f97316' },
-    { label: locale === 'zh' ? '骑行' : 'Ride', value: 'Ride', color: '#3b82f6' },
-    { label: locale === 'zh' ? '徒步' : 'Hike', value: 'Hike', color: '#22c55e' },
+    {
+      label: locale === 'zh' ? '骑行' : 'Ride',
+      value: 'Ride',
+      color: '#3b82f6',
+    },
+    {
+      label: locale === 'zh' ? '徒步' : 'Hike',
+      value: 'Hike',
+      color: '#22c55e',
+    },
   ];
 
   return (
