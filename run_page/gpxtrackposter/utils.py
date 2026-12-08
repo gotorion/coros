@@ -159,12 +159,31 @@ def parse_datetime_to_local(start_time, end_time, point):
     return start_time + tc_offset, end_time + tc_offset
 
 
+# FIT files and third-party backends write raw sport names ("cycling",
+# "hiking", "training"). Normalise them to the Strava-style vocabulary the
+# site and the SVG posters filter on, so the same activity never renders as
+# a different sport depending on which backend produced it.
+SPORT_TYPE_ALIASES = {
+    "running": "Run",
+    "run": "Run",
+    "virtualrun": "Run",
+    "trailrun": "Run",
+    "cycling": "Ride",
+    "ride": "Ride",
+    "biking": "Ride",
+    "virtualride": "Ride",
+    "hiking": "Hike",
+    "hike": "Hike",
+    "walking": "Walk",
+    "walk": "Walk",
+    "training": "Training",
+    "workout": "Training",
+    "strength_training": "WeightTraining",
+    "weighttraining": "WeightTraining",
+}
+
+
 def get_normalized_sport_type(sport_type):
-    if sport_type == "Run":
-        return "running"
-    elif sport_type == "Walk":
-        return "walking"
-    elif sport_type == "Ride":
-        return "cycling"
-    else:
-        return sport_type
+    if not sport_type:
+        return "Training"
+    return SPORT_TYPE_ALIASES.get(str(sport_type).strip().lower(), sport_type)

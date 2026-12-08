@@ -16,4 +16,41 @@ export interface Activity {
   streak: number;
 }
 
-export type SportFilter = 'all' | 'Run';
+export type SportFilter = 'all' | 'Run' | 'Ride' | 'Hike' | 'Walk';
+
+/** Heatmap/stat display buckets; anything else collapses to Training. */
+export type DisplaySport = 'Run' | 'Ride' | 'Hike' | 'Training';
+
+// Sport types arrive from many backends with inconsistent casing and
+// vocabulary: Strava uses 'Run'/'Ride'/'Walk', COROS FIT files use
+// 'cycling'/'hiking'/'training', and the Python normalizer lowercases
+// 'Ride' to 'cycling'. Components compare against canonical names, so
+// every activity is canonicalized once at load time.
+const SPORT_ALIASES: Record<string, string> = {
+  running: 'Run',
+  run: 'Run',
+  virtualrun: 'Run',
+  trailrun: 'Run',
+  treadmill: 'Run',
+  cycling: 'Ride',
+  ride: 'Ride',
+  biking: 'Ride',
+  ebikeride: 'Ride',
+  virtualride: 'Ride',
+  hiking: 'Hike',
+  hike: 'Hike',
+  walking: 'Walk',
+  walk: 'Walk',
+  training: 'Training',
+  workout: 'Training',
+  strength_training: 'WeightTraining',
+  weighttraining: 'WeightTraining',
+  weights: 'WeightTraining',
+};
+
+/** Map any backend sport vocabulary onto the canonical display names. */
+export function normalizeSportType(type: string | null | undefined): string {
+  if (!type) return 'Training';
+  const key = type.trim();
+  return SPORT_ALIASES[key.toLowerCase()] ?? SPORT_ALIASES[key] ?? key;
+}

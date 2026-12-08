@@ -256,7 +256,7 @@ class Track:
             if self.track_name is None:
                 self.track_name = t.name
             if hasattr(t, "type") and t.type:
-                self.type = "Run" if t.type == "running" else t.type
+                self.type = get_normalized_sport_type(t.type)
             for s in t.segments:
                 try:
                     extensions = [
@@ -376,10 +376,7 @@ class Track:
         )
         self.length = message["total_distance"]
         self.average_heartrate = message.get("avg_heart_rate", None)
-        if message["sport"].lower() == "running":
-            self.type = "Run"
-        else:
-            self.type = message["sport"].lower()
+        self.type = get_normalized_sport_type(message["sport"])
         self.subtype = message.get("sub_sport", None)
 
         self.elevation_gain = message.get("total_ascent", None)

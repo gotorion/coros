@@ -11,7 +11,7 @@ import {
 } from '../hooks/useActivities';
 import { useLocale } from '../hooks/useLocale';
 
-type SportType = 'Run';
+type SportType = 'Run' | 'Ride' | 'Hike';
 const trackPlaceholders = Array.from({ length: 40 }, (_, id) => ({
   id,
   delay: id * 20,
@@ -105,6 +105,8 @@ function getColor(a: Activity): string {
     const km = a.distance / 1000;
     return km >= 20 ? '#ef4444' : '#f97316';
   }
+  if (a.type === 'Ride') return '#3b82f6';
+  if (a.type === 'Hike') return '#22c55e';
   return '#4dd2ff';
 }
 
@@ -261,6 +263,8 @@ export function TracksPage({
 
   const allSportTabs: { label: string; value: SportType; color: string }[] = [
     { label: locale === 'zh' ? '跑步' : 'Run', value: 'Run', color: '#f97316' },
+    { label: locale === 'zh' ? '骑行' : 'Ride', value: 'Ride', color: '#3b82f6' },
+    { label: locale === 'zh' ? '徒步' : 'Hike', value: 'Hike', color: '#22c55e' },
   ];
 
   return (
@@ -334,10 +338,21 @@ export function TracksPage({
               {avgPace > 0 && (
                 <div>
                   <p className="text-[10px] tracking-wider text-[var(--color-muted)] uppercase">
-                    {locale === 'zh' ? '均配速' : 'Avg Pace'}
+                    {sportFilter === 'Ride'
+                      ? locale === 'zh'
+                        ? '均速'
+                        : 'Avg Speed'
+                      : locale === 'zh'
+                        ? '均配速'
+                        : 'Avg Pace'}
                   </p>
                   <p className="font-mono text-lg font-bold">
-                    {formatPace(avgPace)}
+                    {sportFilter === 'Ride'
+                      ? `${(avgPace * 3.6).toFixed(1)} `
+                      : `${formatPace(avgPace)} `}
+                    <span className="text-[11px] font-normal text-[var(--color-muted)]">
+                      {sportFilter === 'Ride' ? 'km/h' : '/km'}
+                    </span>
                   </p>
                 </div>
               )}
@@ -412,12 +427,20 @@ export function TracksPage({
                 {selectedActivity.average_speed > 0 && (
                   <div>
                     <p className="text-[9px] tracking-wider text-[var(--color-muted)] uppercase">
-                      {locale === 'zh' ? '配速' : 'Pace'}
+                      {selectedActivity.type === 'Ride'
+                        ? locale === 'zh'
+                          ? '均速'
+                          : 'Speed'
+                        : locale === 'zh'
+                          ? '配速'
+                          : 'Pace'}
                     </p>
                     <p className="font-mono text-base leading-tight font-bold">
-                      {formatPace(selectedActivity.average_speed)}{' '}
+                      {selectedActivity.type === 'Ride'
+                        ? `${(selectedActivity.average_speed * 3.6).toFixed(1)} `
+                        : `${formatPace(selectedActivity.average_speed)} `}
                       <span className="text-[10px] font-normal text-[var(--color-muted)]">
-                        /km
+                        {selectedActivity.type === 'Ride' ? 'km/h' : '/km'}
                       </span>
                     </p>
                   </div>
@@ -693,8 +716,18 @@ export function TracksPage({
                     </span>
                   </>
                 ) : null}
-                {null}
-                {null}
+                {sportFilter === 'Ride' ? (
+                  <span className="flex items-center gap-1.5">
+                    <span className="inline-block h-0.5 w-3 rounded bg-[#3b82f6]" />
+                    {locale === 'zh' ? '骑行' : 'Ride'}
+                  </span>
+                ) : null}
+                {sportFilter === 'Hike' ? (
+                  <span className="flex items-center gap-1.5">
+                    <span className="inline-block h-0.5 w-3 rounded bg-[#22c55e]" />
+                    {locale === 'zh' ? '徒步' : 'Hike'}
+                  </span>
+                ) : null}
                 <div className="ml-auto flex items-center gap-1">
                   <span>
                     {clusteredTracks.length}{' '}

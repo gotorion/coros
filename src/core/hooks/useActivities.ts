@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { normalizeSportType } from '../types';
 import type { Activity, SportFilter } from '../types';
 
 // Canonical province extraction — handles all 3 location_country formats,
@@ -221,8 +222,15 @@ const loadActivityData = () => {
       return response.json() as Promise<Activity[]>;
     })
     .then((data) => {
-      activityDataCache = data;
-      return data;
+      // Backends disagree on sport vocabulary ('cycling', 'hiking',
+      // 'training' from COROS vs 'Ride' from Strava). Canonicalize once here
+      // so every component can compare against stable names.
+      const normalized = data.map((a) => ({
+        ...a,
+        type: normalizeSportType(a.type),
+      }));
+      activityDataCache = normalized;
+      return normalized;
     })
     .catch((error: unknown) => {
       activityDataError = error;
