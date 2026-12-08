@@ -1,6 +1,14 @@
 name: CI
 
-on: [push, pull_request]
+# daily sync commits are data-only; without this every bot push to master
+# would re-run the 3-version lint/test matrix
+on:
+  push:
+    paths-ignore:
+      - 'src/static/activities.json'
+      - 'assets/*.svg'
+      - 'activities/**'
+  pull_request:
 
 jobs:
   python_lint_and_test:
