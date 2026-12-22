@@ -27,7 +27,7 @@ TIME_OUT = httpx.Timeout(240.0, connect=360.0)
 
 
 class Coros:
-    def __init__(self, account, password, is_only_running=False):
+    def __init__(self, account, password):
         self.account = account
         self.password = password
         self.headers = None
@@ -64,9 +64,7 @@ class Coros:
                 "accesstoken": access_token,
                 "cookie": f"CPL-coros-region=2; CPL-coros-token={access_token}",
             }
-            self.is_only_running = is_only_running
             self.req = httpx.AsyncClient(timeout=TIME_OUT, headers=self.headers)
-        await client.aclose()
 
     async def init(self):
         await self.login()

@@ -14,7 +14,7 @@ tui:
 	uv run run_page
 
 test:
-	uv run python -m unittest discover -s . -p 'test_*.py'
+	uv run pytest -q test_generator.py test_tui_app.py
 
 lint:
 	pnpm run lint

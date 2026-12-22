@@ -24,11 +24,13 @@ local edits — that is not true for `config.yml`, `.github/workflows/*`, or
 
 ## Fork-specific settings (re-apply if a merge drops them)
 
-- `run_data_sync.yml`: `RUN_TYPE: coros`, `ATHLETE: gotorion`,
+- `run_data_sync.yml`: COROS-only (no `RUN_TYPE` switch), `ATHLETE: gotorion`,
   job-level `permissions: contents: write`, push is
   `git push origin HEAD:master`, and a `Set timezone` step sets
   `Asia/Shanghai` before checkout (the runner is UTC, so late-night runs
-  would otherwise land in the wrong day/month bucket).
+  would otherwise land in the wrong day/month bucket). Required secrets:
+  `COROS_ACCOUNT`, `COROS_PASSWORD`; `MAPBOX_TOKEN` is injected in
+  `gh-pages.yml`.
 - `ci.yml`: data-only pushes are ignored, so the daily bot commit does not
   re-run the full lint/test matrix.
 - `config.yml`: `avatar` is blank on purpose (empty renders a placeholder);
@@ -38,9 +40,9 @@ local edits — that is not true for `config.yml`, `.github/workflows/*`, or
 ## Data
 
 `src/static/activities.json` is generated, not hand-written. The sync ends in
-`make_activities_file()`, which rebuilds it from `run_page/data.db` — a DB
-absent from a fresh clone, so the **first sync replaces upstream's 3700+ demo
-activities outright**. Most edits to that file get lost on the next sync.
+`make_activities_file()`, which loads `FIT_OUT/*.fit` into `run_page/data.db`
+and rebuilds `src/static/activities.json` from it. Most edits to that file get
+lost on the next sync.
 
 Sync locally with:
 
@@ -55,6 +57,6 @@ Credentials are MD5-hashed inside the script; pass the plain password. Add
 
 ## Checks
 
-`uv run --frozen pytest run_page/tests` for Python; `pnpm check` then
-`pnpm lint` before committing frontend changes. Line endings are CRLF — a
-patch script that matches on `\n` alone will silently fail.
+`uv run --frozen pytest -q test_generator.py test_tui_app.py` for Python;
+`pnpm check` then `pnpm lint` before committing frontend changes. Line endings
+are CRLF — a patch script that matches on `\n` alone will silently fail.
