@@ -6,7 +6,6 @@ s2sphere
 geopy
 polyline
 sqlalchemy
-textual
 tzfpy; platform_system != "Windows"
 timezonefinder; platform_system == "Windows"
 pyyaml

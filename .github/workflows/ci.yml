@@ -36,7 +36,7 @@ jobs:
           pip install -r requirements-dev.txt
 
       - name: Test Python
-        run: python -m pytest -q test_generator.py test_tui_app.py
+        run: python -m pytest -q test_generator.py
 
       - name: Check formatting (black)
         run: black . --diff --color && black . --check

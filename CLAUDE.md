@@ -38,6 +38,6 @@ Credentials are MD5-hashed inside the script; pass the plain password. Add
 
 ## Checks
 
-`uv run --frozen pytest -q test_generator.py test_tui_app.py` for Python;
+`uv run --frozen pytest -q test_generator.py` for Python;
 `pnpm check` then `pnpm lint` before committing frontend changes. Line endings
 are CRLF — a patch script that matches on `\n` alone will silently fail.

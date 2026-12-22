@@ -34,7 +34,6 @@ uv run --frozen python run_page/coros_sync.py '<账号>' '<密码>'
 # 仅同步跑步：加 --only-run；导出格式：--gpx / --tcx（默认 fit）
 
 uv run --frozen python run_page/gen_svg.py --from-db --type github --output assets/github.svg --use-localtime --min-distance 0.5
-uv run --frozen run_page                      # 终端 TUI
 ```
 
 页面配置在根目录 `config.yml`（语言、主题、目标、头像等）。运行 `pnpm dev` 可本地预览前端。
@@ -42,7 +41,7 @@ uv run --frozen run_page                      # 终端 TUI
 ## 检查
 
 ```bash
-uv run --frozen pytest -q test_generator.py test_tui_app.py
+uv run --frozen pytest -q test_generator.py
 pnpm check && pnpm lint && pnpm build
 ```
 
