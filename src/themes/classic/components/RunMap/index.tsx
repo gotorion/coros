@@ -455,13 +455,6 @@ const RunMap = ({
         <div className={styles.mapErrorNotification}>
           <span>⚠️ {mapError}</span>
           <button onClick={() => window.location.reload()}>Reload Page</button>
-          <a
-            href="https://github.com/yihong0618/running_page#map-tiles-customization"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Troubleshooting Guide
-          </a>
         </div>
       )}
       <RunMapButtons changeYear={changeYear} thisYear={thisYear} />

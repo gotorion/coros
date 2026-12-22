@@ -1,6 +1,6 @@
 # coros
 
-个人运动数据主页，数据源为 COROS 手表，部署到 GitHub Pages（仓库 `gotorion/coros`）。本站由 `yihong0618/running_page` fork 而来，已移除其他运动平台的数据源同步代码，只保留 COROS 链路。
+个人运动数据主页，数据源为 COROS 手表，部署到 GitHub Pages（仓库 `gotorion/coros`）。只保留 COROS 链路，不依赖其他运动平台。
 
 ## 数据链路
 

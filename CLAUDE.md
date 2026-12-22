@@ -1,28 +1,9 @@
-# coros — personal fork of yihong0618/running_page
+# coros — personal running-data site
 
-Personal running-data site. Data source is COROS, deployed to GitHub Pages.
-Treat this as its own project, not a read-only upstream checkout.
+Standalone repository (`gotorion/coros`). Data source is COROS, deployed to
+GitHub Pages. No upstream remote; this repo is the sole source of truth.
 
-## Remotes
-
-- `origin` — `gotorion/coros`, the live repo. This is where pushes go.
-- `upstream` — `yihong0618/running_page`, read-only source of fixes.
-
-Upstream is a shared template, so **do not merge it wholesale**: a merge
-reverts the fork-specific settings below and drags in upstream's demo data.
-Pull individual fixes instead:
-
-```bash
-git fetch upstream master
-git log --oneline HEAD..upstream/master          # see what is available
-git cherry-pick <sha>                            # take one fix
-```
-
-`git checkout upstream/master -- <file>` only works when the file has no
-local edits — that is not true for `config.yml`, `.github/workflows/*`, or
-`src/static/activities.json`.
-
-## Fork-specific settings (re-apply if a merge drops them)
+## Deployment settings
 
 - `run_data_sync.yml`: COROS-only (no `RUN_TYPE` switch), `ATHLETE: gotorion`,
   job-level `permissions: contents: write`, push is
